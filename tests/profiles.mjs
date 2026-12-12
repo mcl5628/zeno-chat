@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { people, countryOptions, getPerson, makeReply } from '../src/data.js';
+assert.equal(people.length,150);
+assert.equal(countryOptions.length,25);
+assert.equal(new Set(people.map(p=>p.id)).size,150);
+assert.equal(new Set(people.map(p=>p.name)).size,150);
+assert.equal(new Set(people.map(p=>p.photo)).size,150);
+assert(people.every(p=>p.age>=18 && p.online && existsSync(new URL('../public/'+p.photo,import.meta.url))));
+assert(people.filter(p=>p.country==='Japan').length===6);
+assert(makeReply(getPerson(1),'Hello',1,{name:'Alex'}).includes('Alex'));
+assert(makeReply(getPerson(1),'Where are you from?',1,{}).includes('United Kingdom'));
+console.log('All Zeno Chat profile-data tests passed.');
